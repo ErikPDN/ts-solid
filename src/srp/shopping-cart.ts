@@ -1,7 +1,4 @@
-type CartItem = {
-  name: string;
-  price: number;
-};
+import { CartItem } from "./interfaces/cart-item"
 
 export class ShoppingCart {
   private readonly _items: CartItem[] = [];
@@ -21,16 +18,21 @@ export class ShoppingCart {
   }
 
   total() {
-    return this._items.reduce((total, item) => 
-      total += item.price 
-    , 0).toFixed(2)
+    return this._items
+      .reduce((total, item) => (total += item.price), 0)
+      .toFixed(2);
+  }
+
+  isEmpty() {
+    return this._items.length === 0;
+  }
+
+  clearItems() {
+    this._items.length = 0;  
+  }
+
+  get items() {
+    return this._items;
   }
 }
 
-const shoppingCart = new ShoppingCart();
-shoppingCart.addItem({ name: "Camiseta", price: 49.90 });
-shoppingCart.addItem({ name: "Caderno", price: 9.9 });
-shoppingCart.addItem({ name: "Lápis", price: 1.59 });
-
-shoppingCart.printItems();
-console.log(shoppingCart.total())
